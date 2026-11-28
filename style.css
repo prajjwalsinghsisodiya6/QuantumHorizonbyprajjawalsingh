@@ -1,0 +1,51 @@
+:root {
+  --bg: #040710; --card: #0b1224; --cyan: #00f0ff; --purple: #a855f7;
+  --green: #10b981; --amber: #f59e0b; --text: #f1f5f9; --muted: #94a3b8;
+  --border: rgba(0, 240, 255, 0.25);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+nav {
+  background: #02040a; border-bottom: 1px solid var(--border); padding: 1rem 2rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  position: sticky; top: 0; z-index: 50;
+}
+.logo { font-weight: 800; color: var(--cyan); letter-spacing: 1.5px; text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.nav-links a {
+  color: var(--text); text-decoration: none; padding: 0.45rem 0.85rem; border-radius: 5px;
+  background: rgba(0, 240, 255, 0.08); border: 1px solid var(--border); font-size: 0.82rem; font-weight: 600;
+}
+.nav-links a:hover, .nav-links a.active { background: var(--cyan); color: #040710; border-color: var(--cyan); }
+header {
+  text-align: center; padding: 4rem 1.5rem 3rem;
+  background: radial-gradient(circle at center, #131e3d 0%, var(--bg) 75%);
+  border-bottom: 1px solid var(--border);
+}
+header h1 { font-size: clamp(1.9rem, 4vw, 3rem); text-transform: uppercase; letter-spacing: 2px; color: #fff; margin-bottom: 0.6rem; }
+header p { max-width: 780px; margin: 0 auto; color: var(--muted); }
+.container { max-width: 1120px; margin: 0 auto; padding: 3rem 1.5rem; }
+h2 { color: var(--cyan); border-left: 4px solid var(--purple); padding-left: 0.9rem; margin: 2rem 0 1.2rem; text-transform: uppercase; font-size: 1.45rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.3rem; margin-bottom: 2rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem; }
+.card h3 { color: var(--cyan); font-size: 0.95rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+.stat { font-size: 1.6rem; font-weight: bold; font-family: monospace; color: #fff; margin: 0.3rem 0; }
+.eq { background: #02040a; border: 1px solid rgba(168,85,247,0.45); padding: 0.85rem; border-radius: 5px; font-family: monospace; text-align: center; margin: 0.8rem 0; color: #fff; }
+p, li { font-size: 0.92rem; color: var(--muted); }
+ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+li { margin-bottom: 0.45rem; }
+strong { color: #fff; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 8px; overflow: hidden; margin-bottom: 2rem; }
+th, td { padding: 0.9rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.9rem; }
+th { background: rgba(0,240,255,0.12); color: var(--cyan); text-transform: uppercase; }
+.hud { background: #02040a; border: 1px solid var(--cyan); border-radius: 8px; padding: 1.4rem; font-family: monospace; margin-bottom: 2rem; }
+.hud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.hud-box { background: rgba(0,240,255,0.05); padding: 0.9rem; border-radius: 4px; }
+.hud-box h4 { color: var(--purple); margin-bottom: 0.4rem; }
+pre { background: #02040a; border: 1px solid var(--border); padding: 1rem; border-radius: 6px; color: var(--cyan); font-size: 0.78rem; overflow-x: auto; line-height: 1.35; }
+.sim-btn { padding: 0.8rem 1.3rem; border: 1px solid var(--purple); background: rgba(168,85,247,0.2); color: #fff; border-radius: 5px; cursor: pointer; font-weight: bold; margin-right: 0.6rem; margin-top: 0.8rem; }
+.sim-btn:hover { background: var(--purple); }
+#console { margin-top: 1rem; padding: 1rem; background: #02040a; border-left: 3px solid var(--green); font-family: monospace; color: var(--green); }
+.page-nav { display: flex; justify-content: space-between; margin-top: 2rem; flex-wrap: wrap; gap: 1rem; }
+.page-nav a { color: var(--cyan); text-decoration: none; font-weight: bold; border: 1px solid var(--border); padding: 0.6rem 1.2rem; border-radius: 5px; }
+footer { text-align: center; padding: 2.2rem 1.5rem; border-top: 1px solid var(--border); background: #02040a; font-size: 0.82rem; color: var(--muted); }

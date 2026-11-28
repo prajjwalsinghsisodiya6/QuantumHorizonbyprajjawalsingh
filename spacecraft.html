@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QHTV-1 Blueprint &amp; HUD | Operation Quantum Horizon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">QHTV-1 // QUANTUM HORIZON</a>
+    <div class="nav-links">
+      <a href="index.html">1. Relativity &amp; Holes</a>
+      <a href="math.html">2. Math &amp; Navigation</a>
+      <a href="spacecraft.html" class="active">3. QHTV-1 &amp; HUD</a>
+      <a href="timeline.html">4. Timeline &amp; Simulator</a>
+      <a href="credits.html">5. Credits &amp; Safety</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Quantum Horizon Transit Vehicle (QHTV-1)</h1>
+    <p>Architectural spacecraft schematic, defensive shielding layers, and real-time flight telemetry dashboard.</p>
+  </header>
+
+  <div class="container">
+    <h2>1. QHTV-1 Architectural Blueprint</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Structural Diagram</h3>
+        <pre>
+       📡 [Pulsar Array Sensors]
+                 │ │
+                 ▼ ▼
+   ┌─────────────────────────────┐
+   │   FORWARD DEFLECTOR DISK    │ ◄── Gamma Shield
+   └──────────────┬──────────────┘
+                  │
+ ┌────────────────┴────────────────┐
+ │  AM-III CARBON EXOSKELETON      │ ◄── 1.2m Thick Hull
+ │  ┌───────────────────────────┐  │
+ │  │ VACUUM EXOTIC MATTER CORE │  │ ◄── -5.37e21 J/m³
+ │  │  ┌─────────────────────┐  │  │
+ │  │  │  BIOLOGICAL CABIN   │  │  │ ◄── 0.00 Redshift
+ │  │  │ [Tidal Neutralized] │  │  │
+ │  │  └─────────────────────┘  │  │
+ │  └───────────────────────────┘  │
+ └────────────────┬────────────────┘
+                  │
+   ┌──────────────┴──────────────┐
+   │     TETHERED PORTAL BAY     │ ◄── Mouth B Anchor
+   └─────────────────────────────┘</pre>
+      </div>
+      <div class="card">
+        <h3>Component Specifications</h3>
+        <ul>
+          <li><strong>1. Forward Deflector Disk:</strong> Heavy-element alloy shield deflecting intense gamma-ray radiation during Phase 5 White Hole exit.</li>
+          <li><strong>2. 1.2m AM-III Carbon Hull:</strong> Synthesized diamond-like carbon lattice preventing structural buckling under 5.37e21 N/m² outward spatial tension.</li>
+          <li><strong>3. Vacuum Exotic Matter Core:</strong> Forces virtual particles into negative energy states to maintain the 100m throat radius.</li>
+          <li><strong>4. Tidal-Dampened Cabin:</strong> Magnetic suspension cradle isolating crew biology from external curvature (0.00 Redshift Gradient).</li>
+          <li><strong>5. Tethered Portal Bay:</strong> Houses Mouth B for the 5-second quantum return to Mouth A in Earth orbit.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>2. Live Pilot Telemetry Flight Dashboard</h2>
+    <div class="hud">
+      <div style="display:flex; justify-content:space-between; border-bottom:1px dashed var(--cyan); padding-bottom:0.6rem; color:var(--cyan); font-weight:bold;">
+        <span>QHTV-1 FLIGHT TELEMETRY // PHASE 4: WORMHOLE TRANSIT</span>
+        <span style="color:var(--green);">● STATUS: NOMINAL</span>
+      </div>
+      <div class="hud-grid">
+        <div class="hud-box"><h4>1. METRIC STABILITY</h4><p>Throat (r₀): 100.00 m<br>Redshift (Φ): 0.00000<br>Density: -5.37e21 J/m³</p></div>
+        <div class="hud-box"><h4>2. TEMPORAL SYNC</h4><p>Crew: <span id="clock">14d 02h 51m 14s</span><br>Earth: 15y 14d 00h 04m<br>Tether: ACTIVE (MOUTH A)</p></div>
+        <div class="hud-box"><h4>3. STRUCTURAL LOAD</h4><p>Tension: 5.37e21 N/m²<br>AM-III Load: 84.2% SAFE<br>Shield Draw: 4.20e18 W</p></div>
+        <div class="hud-box"><h4>4. NAVIGATION VECTOR</h4><p>Ring Align: 0.0001°<br>Pulsars: 14/14 LOCKED<br>Exit Speed: 0.42c</p></div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="math.html">← Previous: Math &amp; Navigation</a>
+      <a href="timeline.html">Next: Timeline, Risks &amp; Simulator →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Operation Quantum Horizon</strong> // Created by Prajjawal Singh Sisodiya // Theoretical Sci-Fi &amp; Educational Visualization. <a href="credits.html" style="color:var(--cyan);">View Full Credits &amp; Disclaimers</a></p>
+  </footer>
+
+  <script>
+    let s = 14;
+    setInterval(() => {
+      s = (s + 1) % 60;
+      document.getElementById('clock').textContent = `14d 02h 51m ${s < 10 ? '0' + s : s}s`;
+    }, 1000);
+  </script>
+</body>
+</html>

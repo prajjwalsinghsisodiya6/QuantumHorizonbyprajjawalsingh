@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timeline &amp; Simulator | Operation Quantum Horizon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">QHTV-1 // QUANTUM HORIZON</a>
+    <div class="nav-links">
+      <a href="index.html">1. Relativity &amp; Holes</a>
+      <a href="math.html">2. Math &amp; Navigation</a>
+      <a href="spacecraft.html">3. QHTV-1 &amp; HUD</a>
+      <a href="timeline.html" class="active">4. Timeline &amp; Simulator</a>
+      <a href="credits.html">5. Credits &amp; Safety</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Mission Timeline, Risk Model &amp; Simulator</h1>
+    <p>Crew vs. Earth elapsed time, Type-III Kardashev success probabilities, and interactive Morris-Thorne throat calculator.</p>
+  </header>
+
+  <div class="container">
+    <h2>1. Master Mission Timeline &amp; Civilization Risk Model</h2>
+    <p style="margin-bottom:1rem;"><strong>Total Crew Time:</strong> 14d 03h 57m 05s | <strong>Total Earth Time:</strong> 15y 14d 03h 57m 05s | <strong>Success Rate:</strong> 0% Today / ~45% Type-III Civilization</p>
+    <table>
+      <thead>
+        <tr><th>Phase</th><th>Milestone</th><th>Crew Time</th><th>Earth Time</th><th>Type-III Odds</th><th>Primary Failure Risk</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td>Earth Orbit Launch &amp; Acceleration</td><td>14 Days</td><td>14 Days</td><td>99.9%</td><td>Deep space debris impact</td></tr>
+        <tr><td>02</td><td>Kerr Black Hole Outer Orbit Parking</td><td>2 Hours</td><td>15 Years</td><td>85.0%</td><td>Extreme orbital degradation</td></tr>
+        <tr><td>03</td><td>Ring Singularity Horizon Insertion</td><td>45 Mins</td><td>0 Sec (Cutoff)</td><td>65.0%</td><td>Gravitational shear (&gt;1mm error)</td></tr>
+        <tr><td>04</td><td>Constants-Only Wormhole Transit</td><td>12 Mins</td><td>12 Mins</td><td>50.0%</td><td>Quantum vacuum pinch-off collapse</td></tr>
+        <tr><td>05</td><td>White Hole Exit &amp; Pulsar Calibration</td><td>1 Hour</td><td>New Cosmic Era</td><td>90.0%</td><td>Gamma-ray burst bombardment</td></tr>
+        <tr><td>06</td><td>Tethered Wormhole Return to Earth</td><td>5 Secs</td><td>5 Secs</td><td>99.0%</td><td>Earth-anchor desynchronization</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Interactive Wormhole &amp; Return Simulator</h2>
+    <div class="card">
+      <p><strong>Adjust Wormhole Throat Radius (r₀):</strong></p>
+      <p style="font-family:monospace; color:#fff;">
+        Radius (r₀): <span id="rOut" style="color:var(--cyan);">100 m</span> | 
+        Negative Density (ρ): <span id="rhoOut" style="color:var(--purple);">-5.37e+21 J/m³</span> | 
+        Tension (τ): <span id="tauOut" style="color:var(--green);">5.37e+21 N/m²</span> | 
+        Exotic Mass: <span id="massOut" style="color:var(--amber);">-6.74e+28 kg</span>
+      </p>
+      <button class="sim-btn" onclick="runSim('pulsar')">SCAN 14 PULSARS &amp; METALLICITY</button>
+      <button class="sim-btn" onclick="runSim('return')">ENGAGE TETHERED RETURN (MOUTH B → A)</button>
+      <div id="console">SYSTEM READY. AWAITING PILOT COMMAND...</div>
+    </div>
+
+    <div class="page-nav">
+      <a href="spacecraft.html">← Previous: QHTV-1 &amp; HUD</a>
+      <a href="credits.html">Next: Credits &amp; Safety →</a>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Operation Quantum Horizon</strong> // Created by Prajjawal Singh Sisodiya // Theoretical Sci-Fi &amp; Educational Visualization. <a href="credits.html" style="color:var(--cyan);">View Full Credits &amp; Disclaimers</a></p>
+  </footer>
+
+  <script>
+    const rSlider = document.getElementById('rSlider');
+    rSlider.addEventListener('input', () => {
+      const r0 = parseFloat(rSlider.value);
+      const rho = -(9e16) / (8 * Math.PI * 6.674e-11 * r0 * r0);
+      document.getElementById('rOut').textContent = r0 + ' m';
+      document.getElementById('rhoOut').textContent = rho.toExponential(2) + ' J/m³';
+      document.getElementById('tauOut').textContent = Math.abs(rho).toExponential(2) + ' N/m²';
+      document.getElementById('massOut').textContent = (-6.74e28 * (r0 / 100)).toExponential(2) + ' kg';
+    });
+
+    function runSim(type) {
+      const con = document.getElementById('console');
+      if (type === 'pulsar') {
+        con.style.color = '#00f0ff';
+        con.textContent = '14/14 PULSARS LOCKED. STELLAR METALLICITY CONFIRMS +15.04 YEARS SHIFT.';
+      } else {
+        con.style.color = '#f59e0b';
+        con.textContent = 'STABILIZING MOUTH B (5-SECOND QUANTUM TETHER TRANSIT)...';
+        setTimeout(() => {
+          con.style.color = '#10b981';
+          con.textContent = '✔ TRANSIT COMPLETE: QHTV-1 SAFELY DOCKED AT MOUTH A IN EARTH ORBIT.';
+        }, 1200);
+      }
+    }
+  </script>
+</body>
+</html>
